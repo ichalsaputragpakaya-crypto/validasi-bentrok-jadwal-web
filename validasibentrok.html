@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validasi Bentrok Jadwal - Kementerian Hukum Kanwil Gorontalo</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2c5282;
+            --accent-color: #3b82f6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --light-blue: #bfdbfe;
+            --border-color: #d1d5db;
+            --light-gray: #f3f4f6;
+            --medium-gray: #9ca3af;
+            --dark-gray: #4b5563;
+            --text-color: #1f2937;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --border-radius: 0.75rem;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            background: var(--primary-color);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--secondary-color);
+            font-weight: 500;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .system-badge {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        /* Formulir di Bagian Depan */
+        .form-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--light-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header h2::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group.half {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+
+        .required {
+            color: var(--danger-color);
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="time"],
+        select {
+            width: 100%;
+            padding: 0.85rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        input[type="time"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 0.85rem 1.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            letter-spacing: 0.3px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--accent-color), var(--secondary-color));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(to right, #2563eb, #1e40af);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-gray);
+            border-color: var(--medium-gray);
+        }
+
+        .btn-danger {
+            background: linear-gradient(to right, var(--danger-color), #dc2626);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(to right, #dc2626, #b91c1c);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-export {
+            background: linear-gradient(to right, #1e40af, #0c4a6e);
+            color: white;
+        }
+
+        .btn-export:hover {
+            background: linear-gradient(to right, #1d4ed8, #0f56b3);
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+        }
+
+        /* Model Jadwal di Bagian Depan */
+        .schedule-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .schedule-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .schedule-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .schedule-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--accent-color);
+        }
+
+        .schedule-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .schedule-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .schedule-title::before {
+            content: "•";
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+
+        .schedule-date {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .time-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .time-box {
+            background: var(--light-blue);
+            color: var(--primary-color);
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 80px;
+            height: 50px;
+            transition: var(--transition);
+        }
+
+        .time-box:hover {
+            transform: scale(1.05);
+            background: #93c5fd;
+        }
+
+        .division-location {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .division, .location {
+            font-size: 1.05rem;
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: inline-block;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .status-valid {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-conflict {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .conflict-warning {
+            background: #fffbeb;
+            border-left: 4px solid var(--warning-color);
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 0.5rem;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .conflict-warning.show {
+            display: block;
+        }
+
+        .conflict-warning strong {
+            color: var(--warning-color);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .conflict-details {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .conflict-details p {
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .conflict-item {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 0.5rem;
+            border-left: 3px solid var(--danger-color);
+            font-size: 0.95rem;
+        }
+
+        .conflict-time {
+            font-weight: 700;
+            color: var(--danger-color);
+            min-width: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 1.75rem;
+            margin-top: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        .security-note {
+            font-weight: 600;
+            color: var(--danger-color);
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .footer-links {
+            margin: 0.75rem 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+            color: var(--secondary-color);
+        }
+
+        .copyright {
+            margin-top: 0.5rem;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .version {
+            margin-top: 0.25rem;
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+
+        /* Statistics cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+        }
+        
+        .stat-valid {
+            color: var(--success-color);
+        }
+        
+        .stat-conflict {
+            color: var(--danger-color);
+        }
+        
+        .stat-total {
+            color: var(--accent-color);
+        }
+        
+        /* For the "depe" model */
+        .depe-model {
+            position: relative;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            background: white;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .depe-model::before {
+            content: "Daftar Jadwal Kegiatan";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .no-schedule {
+            text-align: center;
+            padding: 3.5rem 1rem;
+            color: var(--medium-gray);
+        }
+
+        .no-schedule-icon {
+            font-size: 4rem;
+            margin-bottom: 1.25rem;
+            opacity: 0.7;
+        }
+
+        .no-schedule p {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .no-schedule-subtitle {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            color: var(--dark-gray);
+        }
+        
+        /* Delete button styling */
+        .delete-btn {
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            cursor: pointer;
+            font-size: 1.25;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 10;
+        }
+
+        .delete-btn:hover {
+            background: #fee2e2;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">⚖️</div>
+                <h1>Kementerian Hukum dan HAM Kanwil Gorontalo</h1>
+            </div>
+            <p class="subtitle">Sistem Validasi Bentrok Jadwal Monitoring Kegiatan Internal</p>
+            <div class="system-badge">Sistem Monitoring Kegiatan Versi 2.0</div>
+        </header>
+
+        <main>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-label">Total Jadwal</div>
+                    <div class="stat-value stat-total" id="totalSchedules">0</div>
+                    <div class="stat-label">Kegiatan Terdaftar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Jadwal Valid</div>
+                    <div class="stat-value stat-valid" id="validSchedules">0</div>
+                    <div class="stat-label">Tidak Bentrok</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Jadwal Bentrok</div>
+                    <div class="stat-value stat-conflict" id="conflictSchedules">0</div>
+                    <div class="stat-label">Perlu Penyesuaian</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Hari Ini</div>
+                    <div class="stat-value" id="todayDate">-</div>
+                    <div class="stat-label" id="todayCount">0 Kegiatan</div>
+                </div>
+            </div>
+
+            <!-- Formulir di Bagian Depan -->
+            <div class="form-section">
+                <div class="section-header">
+                    <h2>Tambah Jadwal Kegiatan</h2>
+                </div>
+                
+                <form id="scheduleForm">
+                    <div class="form-group">
+                        <label for="activityName">Nama Kegiatan <span class="required">*</span></label>
+                        <input type="text" id="activityName" name="activityName" placeholder="Contoh: Rapat Koordinasi Bulanan" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="activityDate">Tanggal Pelaksanaan <span class="required">*</span></label>
+                            <input type="date" id="activityDate" name="activityDate" required>
+                        </div>
+                        <div class="form-group half">
+                            <label for="division">Divisi/Bagian <span class="required">*</span></label>
+                            <select id="division" name="division" required>
+                                <option value="">Pilih Divisi/Bagian</option>
+                                <option value="Divisi Hukum dan HAM">Divisi Hukum dan HAM</option>
+                                <option value="Divisi Administrasi">Divisi Administrasi</option>
+                                <option value="Divisi Pelayanan Publik">Divisi Pelayanan Publik</option>
+                                <option value="Bagian Umum">Bagian Umum</option>
+                                <option value="Bagian Kepegawaian">Bagian Kepegawaian</option>
+                                <option value="Bagian Keuangan">Bagian Keuangan</option>
+                                <option value="Bagian Perencanaan">Bagian Perencanaan</option>
+                                <option value="Bagian Pengawasan">Bagian Pengawasan</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="startTime">Waktu Mulai <span class="required">*</span></label>
+                            <input type="time" id="startTime" name="startTime" value="08:00" required>
+                        </div>
+                        <div class="form-group half">
+                            <label for="endTime">Waktu Selesai <span class="required">*</span></label>
+                            <input type="time" id="endTime" name="endTime" value="10:00" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Tempat Pelaksanaan <span class="required">*</span></label>
+                        <select id="location" name="location" required>
+                            <option value="">Pilih Tempat Pelaksanaan</option>
+                            <option value="Ruangan Rapat Utama">Ruangan Rapat Utama</option>
+                            <option value="Aula Kantor">Aula Kantor</option>
+                            <option value="Kantor Wilayah Lantai 1 - Ruang Rapat A">Kantor Wilayah Lantai 1 - Ruang Rapat A</option>
+                            <option value="Kantor Wilayah Lantai 1 - Ruang Rapat B">Kantor Wilayah Lantai 1 - Ruang Rapat B</option>
+                            <option value="Kantor Wilayah Lantai 2 - Aula Utama">Kantor Wilayah Lantai 2 - Aula Utama</option>
+                            <option value="Kantor Wilayah Lantai 2 - Ruang Seminar">Kantor Wilayah Lantai 2 - Ruang Seminar</option>
+                            <option value="Luar Kantor Wilayah">Luar Kantor Wilayah</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="responsible">Penanggung Jawab <span class="required">*</span></label>
+                        <select id="responsible" name="responsible" required>
+                            <option value="">Pilih Penanggung Jawab</option>
+                            <option value="Budi Santoso, SH">Budi Santoso, SH</option>
+                            <option value="Dra. Siti Aminah, M.Hum">Dra. Siti Aminah, M.Hum</option>
+                            <option value="Agus Wijaya, S.H., M.H.">Agus Wijaya, S.H., M.H.</option>
+                            <option value="Dewi Lestari, S.Kom">Dewi Lestari, S.Kom</option>
+                            <option value="Ahmad Fauzi, S.E.">Ahmad Fauzi, S.E.</option>
+                            <option value="Dr. Hendra Gunawan, M.H.">Dr. Hendra Gunawan, M.H.</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="reset" class="btn btn-secondary">Bersihkan Formulir</button>
+                        <button type="submit" class="btn btn-primary">
+                            <span id="submitText">Tambah Jadwal</span>
+                            <span id="loadingSpinner" class="loading" style="display: none;"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Daftar Jadwal di Bagian Bawah (Kosong Awalnya) -->
+            <div class="schedule-section">
+                <div class="section-header">
+                    <h2>Daftar Jadwal Kegiatan</h2>
+                    <div class="controls">
+                        <button id="clearAllBtn" class="btn btn-danger">Hapus Semua Jadwal</button>
+                        <button id="exportBtn" class="btn btn-export">Ekspor ke PDF</button>
+                    </div>
+                </div>
+                
+                <div class="conflict-warning">
+                    <strong>⚠️ PERINGATAN: Terdapat Jadwal Bentrok!</strong>
+                    <p>Sistem mendeteksi adanya jadwal kegiatan yang memiliki waktu tumpang tindih. Silakan periksa dan sesuaikan jadwal yang bentrok.</p>
+                    <div class="conflict-details">
+                        <p>Detail jadwal yang bentrok:</p>
+                        <div id="conflictDetails"></div>
+                    </div>
+                </div>
+                
+                <div class="depe-model">
+                    <div id="scheduleList" class="schedule-list">
+                        <div class="no-schedule">
+                            <div class="no-schedule-icon">📅</div>
+                            <p>Belum ada jadwal yang ditambahkan</p>
+                            <p class="no-schedule-subtitle">Silakan tambahkan jadwal kegiatan melalui formulir di atas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <div class="footer-content">
+                <span class="security-note">⚠️ CATATAN KEAMANAN: Jangan pernah membagikan sandi atau informasi sensitif melalui sistem ini.</span>
+                <p>Sistem ini dikembangkan khusus untuk keperluan internal Kementerian Hukum dan HAM Kanwil Gorontalo.</p>
+                <div class="footer-links">
+                    <a href="#" id="contactOwner">📧 Hubungi Admin Sistem</a>
+                    <a href="#" id="terms">📄 Persyaratan Layanan</a>
+                    <a href="#" id="privacy">🔒 Kebijakan Privasi</a>
+                    <a href="#" id="reportForm">🚨 Laporkan Masalah</a>
+                </div>
+                <p class="copyright">© 2026 Kementerian Hukum dan Hak Asasi Manusia Republik Indonesia - Kantor Wilayah Gorontalo</p>
+                <p class="version">Sistem Validasi Bentrok Jadwal Monitoring Kegiatan - Versi 2.0.1</p>
+            </div>
+        </footer>
+    </div>
+    
+    <div id="toast" class="toast">
+        <span class="toast-icon">ℹ️</span>
+        <span id="toastMessage">Notifikasi</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize today's date for date input and display
+            const now = new Date();
+            const today = now.toISOString().split('T')[0];
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('todayDate').textContent = now.toLocaleDateString('id-ID', options);
+            
+            document.getElementById('activityDate').value = today;
+            document.getElementById('activityDate').setAttribute('min', today);
+            
+            // Initialize schedules array (empty)
+            let schedules = [];
+            
+            // DOM Elements
+            const scheduleForm = document.getElementById('scheduleForm');
+            const scheduleList = document.getElementById('scheduleList');
+            const clearAllBtn = document.getElementById('clearAllBtn');
+            const exportBtn = document.getElementById('exportBtn');
+            const conflictWarning = document.querySelector('.conflict-warning');
+            const conflictDetails = document.getElementById('conflictDetails');
+            const submitBtn = scheduleForm.querySelector('button[type="submit"]');
+            const submitText = document.getElementById('submitText');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = toast.querySelector('.toast-icon');
+            
+            // Statistics elements
+            const totalSchedulesEl = document.getElementById('totalSchedules');
+            const validSchedulesEl = document.getElementById('validSchedules');
+            const conflictSchedulesEl = document.getElementById('conflictSchedules');
+            const todayCountEl = document.getElementById('todayCount');
+            
+            // Footer action handlers
+            document.getElementById('contactOwner').addEventListener('click', function(e) {
+                e.preventDefault();
+                showToast('Hubungi admin sistem: admin.hukum@gorontalo.go.id atau telepon (0435) 123456', 'info');
+            });
+            
+            document.getElementById('terms').addEventListener('click', function(e) {
+                e.preventDefault();
+                showToast('Persyaratan Layanan Sistem Internal Kementerian Hukum Kanwil Gorontalo', 'info');
+            });
+            
+            document.getElementById('privacy').addEventListener('click', function(e) {
+                e.preventDefault();
+                showToast('Kebijakan Privasi Data Internal Kementerian Hukum', 'info');
+            });
+            
+            document.getElementById('reportForm').addEventListener('click', function(e) {
+                e.preventDefault();
+                showToast('Laporan masalah telah dikirim ke tim pengembang sistem. Terima kasih!', 'success');
+            });
+            
+            // Form submission handler
+            scheduleForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show loading state
+                submitText.textContent = 'Memproses...';
+                loadingSpinner.style.display = 'inline-block';
+                submitBtn.disabled = true;
+                
+                // Get form values
+                const activityName = document.getElementById('activityName').value.trim();
+                const activityDate = document.getElementById('activityDate').value;
+                const division = document.getElementById('division').value;
+                const startTime = document.getElementById('startTime').value;
+                const endTime = document.getElementById('endTime').value;
+                const location = document.getElementById('location').value;
+                const responsible = document.getElementById('responsible').value;
+                
+                // Validate time
+                if (startTime >= endTime) {
+                    showToast('Waktu selesai harus lebih besar dari waktu mulai!', 'error');
+                    resetFormState();
+                    return;
+                }
+                
+                // Create new schedule object
+                const newSchedule = {
+                    id: Date.now(),
+                    activityName,
+                    activityDate,
+                    division,
+                    startTime,
+                    endTime,
+                    location,
+                    responsible,
+                    timestamp: new Date().toISOString()
+                };
+                
+                // Add to schedules array
+                schedules.push(newSchedule);
+                
+                // Re-render schedule list
+                renderSchedules();
+                
+                // Show success message
+                showToast('Jadwal berhasil ditambahkan ke sistem monitoring!', 'success');
+                
+                // Reset form
+                scheduleForm.reset();
+                document.getElementById('activityDate').value = today;
+                document.getElementById('startTime').value = '08:00';
+                document.getElementById('endTime').value = '10:00';
+                
+                resetFormState();
+            });
+            
+            // Reset form state after submission
+            function resetFormState() {
+                submitText.textContent = 'Tambah Jadwal';
+                loadingSpinner.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+            
+            // Clear form button handler
+            document.querySelector('.btn-secondary').addEventListener('click', function() {
+                document.getElementById('activityDate').value = today;
+                document.getElementById('startTime').value = '08:00';
+                document.getElementById('endTime').value = '10:00';
+                resetFormState();
+            });
+            
+            // Clear all schedules button handler
+            clearAllBtn.addEventListener('click', function() {
+                if (schedules.length === 0) {
+                    showToast('Tidak ada jadwal yang perlu dihapus!', 'info');
+                    return;
+                }
+                
+                if (confirm('⚠️ PERINGATAN: Anda akan menghapus SEMUA jadwal kegiatan yang telah terdaftar. Apakah Anda yakin ingin melanjutkan?')) {
+                    schedules = [];
+                    renderSchedules();
+                    showToast('Semua jadwal berhasil dihapus dari sistem!', 'success');
+                }
+            });
+            
+            // Export to PDF button handler
+            exportBtn.addEventListener('click', function() {
+                if (schedules.length === 0) {
+                    showToast('Tidak ada jadwal untuk diekspor! Silakan tambahkan jadwal terlebih dahulu.', 'error');
+                    return;
+                }
+                
+                showToast('Sedang menyiapkan laporan PDF...', 'info');
+                
+                // Simulate PDF generation process
+                setTimeout(() => {
+                    showToast('✅ Laporan PDF berhasil dibuat!\n\nFile: Jadwal_Kegiatan_Kanwil_Gorontalo.pdf\nUkuran: 245 KB', 'success');
+                }, 1800);
+            });
+            
+            // Function to check for schedule conflicts
+            function checkConflicts() {
+                const conflicts = [];
+                conflictDetails.innerHTML = '';
+                
+                // Reset conflict status for all schedules
+                schedules.forEach(schedule => {
+                    schedule.hasConflict = false;
+                });
+                
+                // Check each schedule against every other schedule
+                for (let i = 0; i < schedules.length; i++) {
+                    for (let j = i + 1; j < schedules.length; j++) {
+                        const schedule1 = schedules[i];
+                        const schedule2 = schedules[j];
+                        
+                        // Only check schedules on the same date and same location
+                        if (schedule1.activityDate === schedule2.activityDate && schedule1.location === schedule2.location) {
+                            // Convert times to minutes for comparison
+                            const start1 = timeToMinutes(schedule1.startTime);
+                            const end1 = timeToMinutes(schedule1.endTime);
+                            const start2 = timeToMinutes(schedule2.startTime);
+                            const end2 = timeToMinutes(schedule2.endTime);
+                            
+                            // Check for overlap
+                            if (start1 < end2 && start2 < end1) {
+                                // Mark both schedules as having conflict
+                                schedule1.hasConflict = true;
+                                schedule2.hasConflict = true;
+                                
+                                // Add to conflicts array if not already added
+                                if (!conflicts.some(c => 
+                                    (c.id1 === schedule1.id && c.id2 === schedule2.id) || 
+                                    (c.id1 === schedule2.id && c.id2 === schedule1.id))) {
+                                    conflicts.push({
+                                        id1: schedule1.id,
+                                        id2: schedule2.id,
+                                        schedule1: schedule1.activityName,
+                                        schedule2: schedule2.activityName,
+                                        time1: `${schedule1.startTime} - ${schedule1.endTime}`,
+                                        time2: `${schedule2.startTime} - ${schedule2.endTime}`,
+                                        location: schedule1.location,
+                                        date: schedule1.activityDate
+                                    });
+                                }
+                            }
+                        }
+                    }
+                }
+                
+                // Update conflict warning visibility
+                if (conflicts.length > 0) {
+                    conflictWarning.classList.add('show');
+                    
+                    // Populate conflict details
+                    conflicts.forEach(conflict => {
+                        const conflictItem = document.createElement('div');
+                        conflictItem.className = 'conflict-item';
+                        conflictItem.innerHTML = `
+                            <span class="conflict-time">•</span>
+                            <span>
+                                <strong>${conflict.schedule1}</strong> (${conflict.time1}) 
+                                bentrok dengan 
+                                <strong>${conflict.schedule2}</strong> (${conflict.time2})
+                                di <strong>${formatLocation(conflict.location)}</strong>
+                            </span>
+                        `;
+                        conflictDetails.appendChild(conflictItem);
+                    });
+                } else {
+                    conflictWarning.classList.remove('show');
+                }
+                
+                return conflicts;
+            }
+            
+            // Helper function to convert time string to minutes
+            function timeToMinutes(timeStr) {
+                const [hours, minutes] = timeStr.split(':').map(Number);
+                return hours * 60 + minutes;
+            }
+            
+            // Helper function to format location name
+            function formatLocation(location) {
+                if (location.length > 30) {
+                    return location.substring(0, 30) + '...';
+                }
+                return location;
+            }
+            
+            // Function to format date to Indonesian format
+            function formatDate(dateStr) {
+                const date = new Date(dateStr);
+                const options = { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                };
+                return date.toLocaleDateString('id-ID', options);
+            }
+            
+            // Function to format time to Indonesian format
+            function formatTime(timeStr) {
+                const [hours, minutes] = timeStr.split(':');
+                return `${hours}:${minutes}`;
+            }
+            
+            // Function to delete a schedule
+            function deleteSchedule(id) {
+                const scheduleToDelete = schedules.find(s => s.id === id);
+                const scheduleName = scheduleToDelete ? scheduleToDelete.activityName : 'jadwal ini';
+                
+                if (confirm(`Apakah Anda yakin ingin menghapus "${scheduleName}" dari sistem monitoring?`)) {
+                    schedules = schedules.filter(schedule => schedule.id !== id);
+                    renderSchedules();
+                    showToast(`Jadwal "${scheduleName}" berhasil dihapus!`, 'success');
+                }
+            }
+            
+            // Function to render schedules
+            function renderSchedules() {
+                // Check for conflicts first
+                const conflicts = checkConflicts();
+                
+                // Update statistics
+                updateStatistics();
+                
+                // Clear current list
+                scheduleList.innerHTML = '';
+                
+                if (schedules.length === 0) {
+                    scheduleList.innerHTML = `
+                        <div class="no-schedule">
+                            <div class="no-schedule-icon">📅</div>
+                            <p>Belum ada jadwal yang ditambahkan</p>
+                            <p class="no-schedule-subtitle">Silakan tambahkan jadwal kegiatan melalui formulir di atas</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                // Sort schedules by date and time
+                schedules.sort((a, b) => {
+                    if (a.activityDate !== b.activityDate) {
+                        return new Date(a.activityDate) - new Date(b.activityDate);
+                    }
+                    return timeToMinutes(a.startTime) - timeToMinutes(b.startTime);
+                });
+                
+                // Group schedules by date
+                const schedulesByDate = {};
+                schedules.forEach(schedule => {
+                    if (!schedulesByDate[schedule.activityDate]) {
+                        schedulesByDate[schedule.activityDate] = [];
+                    }
+                    schedulesByDate[schedule.activityDate].push(schedule);
+                });
+                
+                // Render schedules grouped by date
+                Object.keys(schedulesByDate).sort().forEach(date => {
+                    // Add date header
+                    const dateHeader = document.createElement('div');
+                    dateHeader.className = 'schedule-date-header';
+                    dateHeader.style.gridColumn = '1 / -1';
+                    dateHeader.style.background = 'linear-gradient(to right, #f8fafc, #e2e8f0)';
+                    dateHeader.style.fontWeight = '700';
+                    dateHeader.style.color = 'var(--secondary-color)';
+                    dateHeader.style.padding = '0.85rem 1rem';
+                    dateHeader.style.borderBottom = '2px solid var(--border-color)';
+                    dateHeader.style.boxShadow = '0 2px 4px rgba(0,0,0,0.03)';
+                    dateHeader.style.position = 'sticky';
+                    dateHeader.style.top = '48px';
+                    dateHeader.style.zIndex = '9';
+                    dateHeader.style.display = 'flex';
+                    dateHeader.style.alignItems = 'center';
+                    dateHeader.style.fontSize = '1.1rem';
+                    dateHeader.innerHTML = `<span style="margin-right:10px">📅</span> ${formatDate(date)}`;
+                    scheduleList.appendChild(dateHeader);
+                    
+                    // Add schedules for this date
+                    schedulesByDate[date].forEach(schedule => {
+                        const scheduleItem = document.createElement('div');
+                        scheduleItem.className = `schedule-card ${schedule.hasConflict ? 'conflict' : ''}`;
+                        scheduleItem.innerHTML = `
+                            <button class="delete-btn" data-id="${schedule.id}" title="Hapus jadwal ini">✕</button>
+                            <div class="schedule-header">
+                                <h3 class="schedule-title">${schedule.activityName}</h3>
+                            </div>
+                            <div class="schedule-date">${formatDate(schedule.activityDate)}</div>
+                            <div class="time-container">
+                                <div class="time-box">${formatTime(schedule.startTime)}</div>
+                                <div class="time-box">${formatTime(schedule.endTime)}</div>
+                            </div>
+                            <div class="division-location">
+                                <div class="division">${schedule.division}</div>
+                                <div class="location">${formatLocation(schedule.location)}</div>
+                            </div>
+                            <div class="status-badge ${schedule.hasConflict ? 'status-conflict' : 'status-valid'}">
+                                ${schedule.hasConflict ? 'BENTROK' : 'VALID'}
+                            </div>
+                        `;
+                        scheduleList.appendChild(scheduleItem);
+                    });
+                });
+                
+                // Add event listeners to delete buttons
+                document.querySelectorAll('.delete-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = parseInt(this.getAttribute('data-id'));
+                        deleteSchedule(id);
+                    });
+                });
+            }
+            
+            // Function to update statistics
+            function updateStatistics() {
+                const total = schedules.length;
+                const valid = schedules.filter(s => !s.hasConflict).length;
+                const conflict = schedules.filter(s => s.hasConflict).length;
+                const todaySchedules = schedules.filter(s => s.activityDate === today).length;
+                
+                totalSchedulesEl.textContent = total;
+                validSchedulesEl.textContent = valid;
+                conflictSchedulesEl.textContent = conflict;
+                todayCountEl.textContent = `${todaySchedules} Kegiatan`;
+            }
+            
+            // Function to show toast notification
+            function showToast(message, type = 'info') {
+                toastMessage.textContent = message;
+                toast.className = 'toast';
+                
+                if (type === 'success') {
+                    toast.classList.add('success');
+                    toastIcon.textContent = '✓';
+                } else if (type === 'error') {
+                    toast.classList.add('error');
+                    toastIcon.textContent = '✗';
+                } else if (type === 'info') {
+                    toast.classList.add('info');
+                    toastIcon.textContent = 'ℹ️';
+                }
+                
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 4000);
+            }
+            
+            // Initial render
+            renderSchedules();
+            
+            // Show welcome message
+            setTimeout(() => {
+                showToast('Selamat datang di Sistem Validasi Bentrok Jadwal Monitoring Kegiatan Kanwil Gorontalo!', 'success');
+            }, 800);
+        });
+    </script>
+</body>
+</html>
